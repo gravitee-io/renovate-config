@@ -1,0 +1,19 @@
+{
+    "description": "Let Renovate merge patch updates once every check is green, except for the critical dependencies.",
+    "packageRules": [
+        {
+            "description": "Patch updates merge themselves once every check is green, and stay out of the PR limits since nobody has to review them.",
+            "matchUpdateTypes": ["patch"],
+            "automerge": true,
+            "automergeType": "pr",
+            "platformAutomerge": false,
+            "prConcurrentLimit": 0,
+            "prHourlyLimit": 0
+        },
+        {
+            "description": "Critical dependencies are never merged automatically. The list is to be filled from the BOM review; an empty list matches nothing.",
+            "matchPackageNames": [],
+            "automerge": false
+        }
+    ]
+}
