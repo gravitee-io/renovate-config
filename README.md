@@ -41,3 +41,19 @@ To reuse the lib preset just define your `.github/renovate.json` file as follows
 - <del>`reporter`: Base preset for Gravitee.io reporter repositories.</del> Use `plugin` instead
 - `federationagent`: Base preset for Gravitee.io Federation Agent repositories.
 - `gamma-module`: Base preset for Gravitee.io Gamma Module repositories.
+- `automerge-patch`: Opt-in preset that lets Renovate merge patch updates by itself. See below.
+
+## Automerge of patch updates
+
+Add the preset after the base one:
+
+```json
+{
+    "extends": ["github>gravitee-io/renovate-config", "github>gravitee-io/renovate-config:automerge-patch"]
+}
+```
+
+- Only patch updates are merged. Renovate merges the pull request itself once every check is green. GitHub native auto-merge is turned off because it waits for the required review, even for an actor allowed to bypass it.
+- Patch updates do not count towards the PR limits. Minor and major updates still do.
+- Critical dependencies are excluded by the last rule of the preset. A repository that adds its own automerge rule must not re-enable them.
+- Renovate only works on the default branch unless the repository sets `baseBranchPatterns`. A repository that also runs it on support branches decides for each of them in its own config, with a rule on `matchBaseBranches` that sets `automerge` to `false` where it is not wanted.
