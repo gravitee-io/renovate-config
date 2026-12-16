@@ -18,15 +18,7 @@
         },
         {
             "matchDatasources": ["orb"],
-            "rangeStrategy": "replace"
-        },
-        {
-            "matchDatasources": ["orb"],
-            "matchUpdateTypes": ["patch", "minor"],
-            "prConcurrentLimit": 0,
-            "prHourlyLimit": 0,
-            "automerge": true,
-            "automergeType": "branch",
+            "rangeStrategy": "replace",
             "semanticCommitType": "ci"
         },
         {
